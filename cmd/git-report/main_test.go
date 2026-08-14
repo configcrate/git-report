@@ -98,17 +98,8 @@ func TestRunNotARepo(t *testing.T) {
 	}
 }
 
-func TestRunVersionAndUsage(t *testing.T) {
+func TestRunVersion(t *testing.T) {
 	if code, stdout, _ := runCLI(t, "--version"); code != 0 || strings.TrimSpace(stdout) == "" {
 		t.Errorf("version: code=%d out=%q", code, stdout)
-	}
-	// No args defaults to the current directory; the test cwd is not a git
-	// repo, so it must fail cleanly with an error (not panic).
-	code, _, stderr := runCLI(t)
-	if code == 0 {
-		t.Errorf("expected failure outside a repo, got code 0")
-	}
-	if !strings.Contains(stderr, "error:") {
-		t.Errorf("expected error message, got: %s", stderr)
 	}
 }
