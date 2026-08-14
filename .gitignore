@@ -1,0 +1,15 @@
+# Binaries
+/git-report
+/git-report.exe
+
+# Build output
+/dist/
+
+# Test output
+/test-report.html
+/report.html
+
+# OS noise
+.DS_Store
+Thumbs.db
+*.exe~
